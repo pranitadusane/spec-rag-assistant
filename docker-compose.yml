@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      AWS_REGION: us-west-2
+      AWS_S3_BUCKET: spec-rag-engineering-docs
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+      
