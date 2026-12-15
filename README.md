@@ -15,3 +15,11 @@ Full-stack Retrieval-Augmented Generation (RAG) application for querying enginee
 2. Start the services with Docker:
    docker-compose up --build
 3. Open http://localhost:3000 in your browser.
+## Architecture Overview
+```mermaid
+flowchart LR
+    UI["React 18 + TypeScript UI\n(:3000)"] -->|REST API| API["Spring Boot Backend\n(:8080)"]
+    API -->|Ingest / Retrieve| RAG["RAG Service\n(/api/ingest, /api/query)"]
+    API -->|Store Specs| S3["AWS S3 Bucket\n(S3DocumentStorage)"]
+    TF["Terraform\n(infra/main.tf)"] -.->|Provisions| S3
+    
